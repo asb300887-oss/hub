@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مجتمعنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-bg"></div>
+<div class="grain"></div>
+
+<!-- ============= LOGIN SCREEN ============= -->
+<section id="login-screen" class="screen center-screen">
+  <div class="glass card-lg fade-in">
+    <div class="logo-box">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <p class="label-caps center">مجتمعنا</p>
+    <h1 class="h1 center">أهلاً بك</h1>
+    <p class="muted center mb-8">سجل دخولك عبر حساب Google للانضمام إلى المجتمع</p>
+    <button id="google-login-btn" class="btn-primary btn-lg">
+      <svg width="18" height="18" viewBox="0 0 24 24" style="margin-left:8px">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+      </svg>
+      <span>الدخول عبر Google</span>
+    </button>
+    <p class="tiny center mt-6">بتسجيلك فأنت توافق على قواعد المجتمع</p>
+  </div>
+</section>
+
+<!-- ============= NICKNAME SETUP ============= -->
+<section id="nickname-screen" class="screen center-screen hidden">
+  <form id="nickname-form" class="glass card-lg fade-in">
+    <p class="label-caps center">الخطوة الأخيرة</p>
+    <h1 class="h1 center">اختر اسمك (النك)</h1>
+    <p class="muted center mb-8">هذا الاسم سيظهر للأعضاء الآخرين</p>
+    <input id="nickname-input" type="text" class="input" placeholder="مثال: ابن الرياض" minlength="2" maxlength="24" required />
+    <button type="submit" class="btn-primary btn-lg mt-6">متابعة</button>
+  </form>
+</section>
+
+<!-- ============= MAIN APP ============= -->
+<div id="app-screen" class="hidden">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon glass-light">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand-name">مجتمعنا</p>
+          <p class="brand-sub">COMMUNITY HUB</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="user-pill" class="user-pill glass-light">
+          <span id="admin-badge" class="admin-badge hidden">ADMIN</span>
+          <span id="user-nick"></span>
+        </div>
+        <button id="hamburger-btn" class="hamburger glass" aria-label="فتح القائمة">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER -->
+  <div id="drawer-overlay" class="drawer-overlay hidden"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-head">
+      <p class="label-caps">مرحباً</p>
+      <p id="drawer-nick" class="drawer-nick"></p>
+      <p id="drawer-email" class="drawer-email"></p>
+    </div>
+    <nav class="drawer-nav">
+      <button class="drawer-item admin-only" data-page="control">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        <span>لوحة التحكم</span>
+      </button>
+      <button class="drawer-item" data-page="menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>القائمة الرئيسية</span>
+      </button>
+      <button class="drawer-item" data-page="converter">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>تحويل عملتك</span>
+      </button>
+    </nav>
+    <button id="logout-btn" class="drawer-logout">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>تسجيل الخروج</span>
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- HOME -->
+    <div id="page-home" class="page">
+      <p class="label-caps">اللوحة الرئيسية</p>
+      <h1 class="h1">أهلاً، <span id="home-nick"></span></h1>
+      <p class="lead">استعرض القوائم من زر <b class="strong">الشخطتين</b> يسار الشاشة، أو اختر مباشرة أدناه.</p>
+      <div class="cards-grid">
+        <button class="feature-card glass admin-only" data-page="control">
+          <div class="card-icon glass-light">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          </div>
+          <h3 class="card-title">لوحة التحكم</h3>
+          <p class="card-desc">إدارة المستخدمين والصلاحيات</p>
+        </button>
+        <button class="feature-card glass" data-page="menu">
+          <div class="card-icon glass-light">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <h3 class="card-title">القائمة الرئيسية</h3>
+          <p class="card-desc">نبذة عن مجتمعنا على ديسكورد</p>
+        </button>
+        <button class="feature-card glass" data-page="converter">
+          <div class="card-icon glass-light">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </div>
+          <h3 class="card-title">تحويل عملتك</h3>
+          <p class="card-desc">حوّل بين جميع العملات العالمية</p>
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTROL PANEL -->
+    <div id="page-control" class="page hidden">
+      <p class="label-caps">لوحة الأدمن</p>
+      <h1 class="h1">لوحة التحكم</h1>
+      <p class="lead">إدارة كاملة للأعضاء: صلاحيات، حظر، تحذيرات، تغيير الأسماء، وعرض التفاصيل.</p>
+
+      <div class=\"glass card-md mb-6\">
+        <input id="user-search" type="text" class="input" placeholder="ابحث بالنك أو الإيميل..." />
+      </div>
+
+      <div class="control-grid">
+        <div class="glass card-none">
+          <div class="section-head">
+            <span class="label-caps">الأعضاء (<span id="users-count">0</span>)</span>
+          </div>
+          <div id="users-list" class="users-list"></div>
+        </div>
+        <aside class="glass card-md side-panel">
+          <p class="label-caps mb-4">تفاصيل الحساب</p>
+          <div id="details-empty" class="muted-sm">اختر عضواً من القائمة لعرض تفاصيله.</div>
+          <div id="details-body" class="hidden"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- MAIN MENU (About) -->
+    <div id="page-menu" class="page hidden">
+      <p class="label-caps">القائمة الرئيسية</p>
+      <h1 class="h1">أهلاً بك في مجتمعنا</h1>
+      <div class="glass card-lg fade-in about-box">
+        <div class="about-head">
+          <div class="about-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <span class="label-caps discord-tag">Discord Community</span>
+        </div>
+        <p class="about-text">
+          نحن مجتمع عربي على ديسكورد يجمع محبي التقنية والألعاب والتواصل الإيجابي.
+          هنا تلاقي أصدقاء جدد، غرف نقاش هادئة، فعاليات أسبوعية، وقنوات مخصصة
+          للألعاب والبرمجة والنقاشات العامة. هدفنا نبني بيئة محترمة وممتعة للجميع.
+          انضم لنا وكن جزءاً من العائلة!
+        </p>
+        <div class="features-row">
+          <div class="feature-mini glass-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <p class="feature-title">مجتمع نشط</p>
+            <p class="feature-desc">أعضاء من مختلف الدول</p>
+          </div>
+          <div class="feature-mini glass-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <p class="feature-title">غرف نقاش</p>
+            <p class="feature-desc">قنوات لكل اهتمام</p>
+          </div>
+          <div class="feature-mini glass-light">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+            <p class="feature-title">فعاليات</p>
+            <p class="feature-desc">أسبوعية وشهرية</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CURRENCY CONVERTER -->
+    <div id="page-converter" class="page hidden">
+      <p class="label-caps">أداة</p>
+      <h1 class="h1">تحويل عملتك</h1>
+      <p class="lead">اختر عملة المصدر وعملة الهدف واكتب المبلغ لتشاهد التفاصيل الدقيقة.</p>
+
+      <form id="convert-form" class="glass card-lg fade-in">
+        <div class="convert-grid">
+          <div>
+            <label class="label-caps mb-2 block">من</label>
+            <select id="from-currency" class="input select"></select>
+          </div>
+          <button type="button" id="swap-btn" class="swap-btn glass-light" aria-label="تبديل">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+          <div>
+            <label class="label-caps mb-2 block">إلى</label>
+            <select id="to-currency" class="input select"></select>
+          </div>
+        </div>
+        <div class="mt-6">
+          <label class="label-caps mb-2 block">المبلغ</label>
+          <input id="amount-input" type="number" step="any" min="0" class="input input-lg" placeholder="0.00" value="100" />
+        </div>
+        <button type="submit" id="convert-btn" class="btn-primary btn-lg mt-6">تحويل الآن</button>
+      </form>
+
+      <div id="result-card" class="glass card-lg mt-6 fade-in hidden">
+        <div class="result-head">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span class="label-caps" style="color:#34d399">النتيجة</span>
+        </div>
+        <div class="result-line">
+          <span class="result-from"><span id="r-amount"></span> <span id="r-from"></span></span>
+          <span class="result-eq">=</span>
+          <span class="result-value" id="r-result"></span>
+          <span class="result-to" id="r-to"></span>
+        </div>
+        <div class="result-stats">
+          <div class="stat glass-light"><p class="label-caps">سعر الصرف</p><p id="r-rate" class="stat-val"></p></div>
+          <div class="stat glass-light"><p class="label-caps">المعاكس</p><p id="r-inverse" class="stat-val"></p></div>
+          <div class="stat glass-light"><p class="label-caps">آخر تحديث</p><p id="r-time" class="stat-val tiny-val"></p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ============= STATE ============= */
+const DB_KEY = 'community_hub_v1';
+const SESSION_KEY = 'community_hub_session';
+const POPULAR = ["USD","EUR","SAR","AED","EGP","GBP","TRY","JPY","KWD","QAR"];
+const state = {
+  users: [],
+  currentUserId: null,
+  selectedUserId: null,
+  currencies: [],
+};
+
+/* ============= HELPERS ============= */
+function saveDB() {
+  localStorage.setItem(DB_KEY, JSON.stringify({ users: state.users }));
+}
+function loadDB() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DB_KEY) || '{}');
+    state.users = d.users || [];
+  } catch { state.users = []; }
+  state.currentUserId = localStorage.getItem(SESSION_KEY) || null;
+}
+function currentUser() { return state.users.find(u => u.id === state.currentUserId) || null; }
+function isAdmin(u) { return u && (u.is_admin || u.is_owner); }
+function uid() { return 'u_' + Math.random().toString(36).slice(2, 10); }
+function toast(msg, tone) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (tone || '');
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => { t.classList.remove('show'); setTimeout(()=>t.classList.add('hidden'),300);}, 2600);
+  t.classList.remove('hidden');
+}
+function show(id) { document.getElementById(id).classList.remove('hidden'); }
+function hide(id) { document.getElementById(id).classList.add('hidden'); }
+function fmt(n, d=2) {
+  if (n == null || isNaN(n)) return '-';
+  return Number(n).toLocaleString('en-US', { maximumFractionDigits: d });
+}
+function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* ============= AUTH (SIMULATED GOOGLE) ============= */
+function simulateGoogleLogin() {
+  const email = (prompt('محاكاة تسجيل جوجل — أدخل إيميلك:') || '').trim().toLowerCase();
+  if (!email || !email.includes('@')) { toast('إيميل غير صالح', 'err'); return; }
+  const name = (prompt('اسمك الكامل (كما في جوجل):') || '').trim() || email.split('@')[0];
+
+  let user = state.users.find(u => u.email === email);
+  if (!user) {
+    const isFirst = state.users.length === 0;
+    user = {
+      id: uid(), email, name, nickname: null,
+      picture: null, is_admin: isFirst, is_owner: isFirst,
+      is_banned: false, ban_reason: null, warnings: [],
+      created_at: new Date().toISOString(),
+    };
+    state.users.push(user);
+    saveDB();
+  }
+  if (user.is_banned) { toast('حسابك محظور: ' + (user.ban_reason || 'بدون سبب'), 'err'); return; }
+  state.currentUserId = user.id;
+  localStorage.setItem(SESSION_KEY, user.id);
+  route();
+}
+
+function logout() {
+  state.currentUserId = null;
+  localStorage.removeItem(SESSION_KEY);
+  closeDrawer();
+  route();
+}
+
+/* ============= ROUTING ============= */
+function route() {
+  const u = currentUser();
+  hide('login-screen'); hide('nickname-screen'); hide('app-screen');
+  if (!u) { show('login-screen'); return; }
+  if (!u.nickname) { show('nickname-screen'); document.getElementById('nickname-input').value=''; return; }
+  show('app-screen');
+  renderUserBits();
+  navigate('home');
+}
+function navigate(page) {
+  ['home','control','menu','converter'].forEach(p => hide('page-' + p));
+  if (page === 'control' && !isAdmin(currentUser())) page = 'home';
+  show('page-' + page);
+  if (page === 'control') renderControlPanel();
+  if (page === 'converter') ensureCurrencies();
+  closeDrawer();
+}
+
+/* ============= RENDER USER BITS ============= */
+function renderUserBits() {
+  const u = currentUser();
+  document.getElementById('user-nick').textContent = u.nickname;
+  document.getElementById('home-nick').textContent = u.nickname;
+  document.getElementById('drawer-nick').textContent = u.nickname;
+  document.getElementById('drawer-email').textContent = u.email;
+  document.getElementById('admin-badge').classList.toggle('hidden', !isAdmin(u));
+  document.querySelectorAll('.admin-only').forEach(el => el.style.display = isAdmin(u) ? '' : 'none');
+}
+
+/* ============= DRAWER ============= */
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('drawer-overlay').classList.remove('hidden');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drawer-overlay').classList.add('hidden');
+}
+
+/* ============= CONTROL PANEL ============= */
+function renderControlPanel() {
+  const q = (document.getElementById('user-search').value || '').trim().toLowerCase();
+  const list = document.getElementById('users-list');
+  const filtered = state.users.filter(u => {
+    if (!q) return true;
+    return (u.nickname || '').toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
+  });
+  document.getElementById('users-count').textContent = filtered.length;
+  list.innerHTML = filtered.map(u => userRowHTML(u)).join('') || '<div class="empty">لا يوجد أعضاء مطابقون</div>';
+  if (state.selectedUserId) renderDetails(state.selectedUserId);
+}
+function userRowHTML(u) {
+  const avatar = 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(u.nickname || u.email);
+  const badges = [
+    u.is_owner ? '<span class="tag tag-owner">OWNER</span>' : '',
+    (u.is_admin && !u.is_owner) ? '<span class="tag tag-admin">ADMIN</span>' : '',
+    u.is_banned ? '<span class="tag tag-banned">BANNED</span>' : '',
+  ].join('');
+  const disableOwnerActs = u.is_owner ? 'disabled' : '';
+  return `
+    <div class="user-row" data-id="${u.id}">
+      <img class="avatar" src="${avatar}" alt="" />
+      <div class="user-info">
+        <div class="user-title">${escapeHtml(u.nickname || 'بدون نك')} ${badges}</div>
+        <div class="user-mail">${escapeHtml(u.email)}</div>
+      </div>
+      <div class="user-actions">
+        <button class="icon-btn" data-act="view" title="عرض">${icon('eye')}</button>
+        <button class="icon-btn tone-sky" data-act="promote" ${disableOwnerActs} title="ادمن">${icon('shield')}</button>
+        <button class="icon-btn" data-act="nick" title="تغيير النك">${icon('edit')}</button>
+        <button class="icon-btn tone-amber" data-act="warn" title="تحذير">${icon('warn')}</button>
+        <button class="icon-btn tone-red" data-act="ban" ${disableOwnerActs} title="حظر">${icon('ban')}</button>
+      </div>
+    </div>`;
+}
+function icon(k) {
+  const i = {
+    eye:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+    shield:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4z"/><polyline points="9 12 11 14 15 10"/></svg>',
+    edit:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+    warn:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    ban:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
+  };
+  return i[k] || '';
+}
+function renderDetails(id) {
+  const u = state.users.find(x => x.id === id);
+  if (!u) { document.getElementById('details-body').classList.add('hidden'); document.getElementById('details-empty').classList.remove('hidden'); return; }
+  const avatar = 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(u.nickname || u.email);
+  document.getElementById('details-empty').classList.add('hidden');
+  const body = document.getElementById('details-body');
+  const role = u.is_owner ? 'مالك' : u.is_admin ? 'ادمن' : 'عضو';
+  const status = u.is_banned ? `محظور — ${escapeHtml(u.ban_reason || '')}` : 'نشط';
+  const warnings = (u.warnings || []).map(w =>
+    `<div class="warn-row glass-light"><p class="warn-reason">${escapeHtml(w.reason)}</p><p class="warn-meta">من: ${escapeHtml(w.by)} · ${new Date(w.at).toLocaleString('ar')}</p></div>`
+  ).join('') || '<p class="muted-sm">لا توجد تحذيرات</p>';
+  body.classList.remove('hidden');
+  body.innerHTML = `
+    <div class="details-head"><img class="avatar avatar-lg" src="${avatar}" alt=""/><div><p class="user-title">${escapeHtml(u.nickname||'بدون نك')}</p><p class="user-mail">${escapeHtml(u.email)}</p></div></div>
+    <div class="detail-row"><p class="label-caps">الاسم الحقيقي</p><p>${escapeHtml(u.name)}</p></div>
+    <div class="detail-row"><p class="label-caps">ID</p><p class="mono">${u.id}</p></div>
+    <div class="detail-row"><p class="label-caps">الصلاحية</p><p>${role}</p></div>
+    <div class="detail-row"><p class="label-caps">الحالة</p><p class="${u.is_banned?'text-red':'text-green'}">${status}</p></div>
+    <div class="detail-row"><p class="label-caps mb-2">التحذيرات (${(u.warnings||[]).length})</p>${warnings}</div>`;
+}
+
+/* Admin actions */
+function actPromote(u) {
+  if (u.is_owner) { toast('المالك دائماً ادمن', 'err'); return; }
+  u.is_admin = !u.is_admin;
+  saveDB(); toast(u.is_admin ? 'تم منح صلاحية الادمن' : 'تم سحب صلاحية الادمن');
+  renderControlPanel();
+}
+function actChangeNick(u) {
+  const newNick = (prompt('النك الجديد:', u.nickname || '') || '').trim();
+  if (!newNick) return;
+  if (newNick.length < 2 || newNick.length > 24) { toast('النك يجب 2-24 حرف', 'err'); return; }
+  if (state.users.some(x => x.id !== u.id && x.nickname === newNick)) { toast('النك مستخدم', 'err'); return; }
+  u.nickname = newNick; saveDB(); toast('تم تغيير النك'); renderControlPanel(); renderUserBits();
+}
+function actBan(u) {
+  if (u.is_owner) { toast('لا يمكن حظر المالك', 'err'); return; }
+  if (u.is_banned) { u.is_banned = false; u.ban_reason = null; saveDB(); toast('تم فك الحظر'); renderControlPanel(); return; }
+  const reason = prompt('سبب الحظر:', '') || 'بدون سبب';
+  u.is_banned = true; u.ban_reason = reason; saveDB(); toast('تم حظر العضو', 'err'); renderControlPanel();
+}
+function actWarn(u) {
+  const reason = (prompt('سبب التحذير:', '') || '').trim();
+  if (!reason) return;
+  const by = currentUser();
+  u.warnings = u.warnings || [];
+  u.warnings.push({ id: uid().slice(2), by: by.nickname || by.email, reason, at: new Date().toISOString() });
+  saveDB(); toast('تم إرسال التحذير'); renderControlPanel();
+}
+
+/* ============= CURRENCY ============= */
+async function ensureCurrencies() {
+  if (state.currencies.length) return;
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/USD');
+    const d = await r.json();
+    const codes = Object.keys(d.rates || {});
+    const sorted = [...POPULAR.filter(c => codes.includes(c)), ...codes.filter(c => !POPULAR.includes(c)).sort()];
+    state.currencies = sorted;
+    fillSelect('from-currency', sorted, 'USD');
+    fillSelect('to-currency', sorted, 'SAR');
+  } catch (e) { toast('فشل جلب العملات', 'err'); }
+}
+function fillSelect(id, codes, def) {
+  const s = document.getElementById(id);
+  s.innerHTML = codes.map(c => `<option value="${c}" ${c===def?'selected':''}>${c}</option>`).join('');
+}
+async function doConvert(e) {
+  e.preventDefault();
+  const from = document.getElementById('from-currency').value;
+  const to = document.getElementById('to-currency').value;
+  const amount = parseFloat(document.getElementById('amount-input').value);
+  if (!amount || amount <= 0) { toast('المبلغ غير صالح', 'err'); return; }
+  try {
+    const r = await fetch(`https://open.er-api.com/v6/latest/${from}`);
+    const d = await r.json();
+    const rate = d.rates?.[to];
+    if (!rate) { toast('العملة غير مدعومة', 'err'); return; }
+    const result = amount * rate;
+    document.getElementById('r-amount').textContent = fmt(amount);
+    document.getElementById('r-from').textContent = from;
+    document.getElementById('r-result').textContent = fmt(result);
+    document.getElementById('r-to').textContent = to;
+    document.getElementById('r-rate').textContent = `1 ${from} = ${fmt(rate, 6)} ${to}`;
+    document.getElementById('r-inverse').textContent = `1 ${to} = ${fmt(1/rate, 6)} ${from}`;
+    document.getElementById('r-time').textContent = d.time_last_update_utc || '-';
+    document.getElementById('result-card').classList.remove('hidden');
+  } catch (e) { toast('فشل التحويل', 'err'); }
+}
+
+/* ============= EVENTS ============= */
+document.addEventListener('DOMContentLoaded', () => {
+  loadDB();
+  route();
+
+  document.getElementById('google-login-btn').addEventListener('click', simulateGoogleLogin);
+  document.getElementById('nickname-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nick = document.getElementById('nickname-input').value.trim();
+    if (nick.length < 2 || nick.length > 24) { toast('النك يجب 2-24 حرف', 'err'); return; }
+    if (state.users.some(x => x.id !== state.currentUserId && x.nickname === nick)) { toast('النك مستخدم', 'err'); return; }
+    const u = currentUser(); u.nickname = nick; saveDB(); toast('أهلاً بك!'); route();
+  });
+
+  document.getElementById('hamburger-btn').addEventListener('click', openDrawer);
+  document.getElementById('drawer-overlay').addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-item').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
+  document.querySelectorAll('.feature-card').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
+  document.getElementById('logout-btn').addEventListener('click', logout);
+
+  document.getElementById('user-search').addEventListener('input', renderControlPanel);
+  document.getElementById('users-list').addEventListener('click', (e) => {
+    const row = e.target.closest('.user-row'); if (!row) return;
+    const id = row.dataset.id; const u = state.users.find(x => x.id === id); if (!u) return;
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) { state.selectedUserId = id; renderDetails(id); return; }
+    const act = btn.dataset.act;
+    if (act === 'view')     { state.selectedUserId = id; renderDetails(id); }
+    if (act === 'promote')  actPromote(u);
+    if (act === 'nick')     actChangeNick(u);
+    if (act === 'warn')     actWarn(u);
+    if (act === 'ban')      actBan(u);
+  });
+
+  document.getElementById('swap-btn').addEventListener('click', () => {
+    const a = document.getElementById('from-currency'); const b = document.getElementById('to-currency');
+    const v = a.value; a.value = b.value; b.value = v;
+    document.getElementById('result-card').classList.add('hidden');
+  });
+  document.getElementById('convert-form').addEventListener('submit', doConvert);
+});
+</script>
+</body>
+</html>
